@@ -1,4 +1,5 @@
-@import url("./landing.css");
+@import './landing.css';
+@import './register.css';
 
 :root{
     --green-color: #064101;
@@ -12,4 +13,8 @@
 
 body{
     font-family: var(--primary-font);
+}
+
+button, a{
+    cursor: pointer;
 }

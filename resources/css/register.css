@@ -1,0 +1,90 @@
+.register-section {
+
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+
+    & h1 {
+        padding: 0 5px 10px;
+        color: var(--orange-color);
+
+        font-size: clamp(2.5vw, 2rem, 3rem);
+        text-align: center;
+        font-weight: 800;
+    }
+
+    & .form-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: absolute;
+        top: 20%;
+
+        & form {
+            display: flex;
+            flex-direction: column;
+            min-width: 300px;
+            gap: 5px;
+
+            margin: 1em 0;
+            padding: 2em;
+            border-radius: 50px;
+            box-shadow: rgba(50, 50, 93, 0.25) 0px 50px 100px -20px, rgba(0, 0, 0, 0.3) 0px 30px 60px -30px;
+
+            & .input-container {
+                display: flex;
+                flex-direction: column;
+                gap: 5px;
+
+                & label {
+                    font-weight: 600;
+                    color: var(--brown-color);
+                    font-size: clamp(1.25vw, 1rem, 2rem);
+                }
+
+                & input {
+                    padding: 5px;
+                    font-weight: 400;
+                    border: 1px solid var(--green-color);
+                    border-radius: 20px;
+                    font-size: clamp(1vw, 1rem, 2rem);
+                }
+            }
+
+            & .mask-input-container{
+                margin-top: 10px;
+                display: flex;
+                align-items: center;
+                gap: 5px;
+
+                & label{
+                    font-weight: 800;
+                    color: var(--orange-color);
+                }
+
+                & input{
+                    margin: 0;
+                    height: 20px;
+                    border: 1px solid var(--orange-color);
+                }
+            }
+
+            & button {
+                margin: 0.5em auto 0;
+                width: max-content;
+                font-weight: 600;
+                background-color: var(--green-color);
+                color: var(--white-color);
+                border: none;
+                border-radius: 20px;
+                font-size: clamp(1.5vw, 1rem, 2rem);
+                transition: 0.5s;
+
+                &:hover {
+                    transform: scale(1.1);
+                }
+            }
+        }
+    }
+}
