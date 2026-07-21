@@ -2,9 +2,13 @@
 
 @section("content")
 
+    <section class="landing-section">
 
-    <h1>Bem vindo(a) ao ZooSystem Management</h1>
+        <h1>Bem vindo(a) ao ZooSystem Management</h1>
 
-    <a href="">Acessar</a>
-    <a href="">Cadastrar</a>
+        <div>
+            <a href="">Acessar</a>
+            <a href="{{ route("register") }}">Cadastrar</a>
+        </div>
+    </section>
 @endsection
