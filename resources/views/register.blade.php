@@ -35,9 +35,9 @@
                 </div>
 
                 <div class="input-container">
-                    <label for="confirm_password">Confirmar senha</label>
-                    <input type="password" id="confirm_password" name="confirm_password" placeholder="Confirme sua senha">
-                    @error('confirm_password')
+                    <label for="password_confirmation">Confirmar senha</label>
+                    <input type="password" id="password_confirmation" name="password_confirmation" placeholder="Confirme sua senha">
+                    @error('password_confirmation')
                     <span style="color: red;">{{ $message }}</span>
                     @enderror
                 </div>
@@ -56,7 +56,7 @@
     <script>
         const checkBox = document.getElementById("maskCheckBox")
         const passwordInput = document.getElementById("password")
-        const confirmInput = document.getElementById("confirm_password")
+        const confirmInput = document.getElementById("password_confirmation")
 
         function showPassword() {
             if (checkBox.checked) {

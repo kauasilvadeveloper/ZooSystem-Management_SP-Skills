@@ -14,6 +14,13 @@
     <title> {{env("app_name")}} </title>
 </head>
 <body>
+@if (session('success'))
+    <div role="alert">
+        <span class="font-medium">Sucesso!</span> {{ session('success') }}
+    </div>
+@endif
+
 @yield("content")
+
 </body>
 </html>

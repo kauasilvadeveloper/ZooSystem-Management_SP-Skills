@@ -24,9 +24,30 @@ class UserRegisterRequest extends FormRequest
     {
         return [
             "name" => "required|string|max:100",
-            "email" => "required|email|max:50",
-            "password" => "required|string|max:16",
-            "confirm_password" => "required|string|max:16",
+            "email" => "required|email|unique:users,email|max:50",
+            "password" => "required|string|max:16|confirmed",
+        ];
+    }
+
+    public function messages()
+    {
+        return [
+            "name.required" => "O campo nome é obrigatório",
+            "name.string" => "Nome inválido",
+            "name.max" => "O número máximo de caracteres é de 100",
+
+            "email.required" => "O campo email é obrigatório",
+            "email.email" => "O campo email deve ser um email válido",
+            "email.unique" => "Esse e-mail já está cadastrado!",
+            "email.max" => "O número máximo de caracteres é de 50",
+
+            "password.required" => "O campo senha é obrigatório",
+            "password.string" => "Senha inválida",
+            "password.max" => "O número máximo de caracteres é de 16",
+            "password.confirmed" => "As senhas são divergentes!",
+
+
+
         ];
     }
 }
