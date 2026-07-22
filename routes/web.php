@@ -5,7 +5,7 @@ use \App\Http\Controllers\AuthController;
 
 Route::get('/', function () {
     return view('welcome');
-});
+})->name("home");
 
 //USER REGISTER ROUTES
 Route::get("/register",  [AuthController::class, "showRegister"])->name("register");
