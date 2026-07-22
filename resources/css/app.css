@@ -1,5 +1,6 @@
 @import './landing.css';
-@import 'auth-pages.css';
+@import './auth-pages.css';
+@import './dashboard.css';
 
 :root{
     --green-color: #064101;

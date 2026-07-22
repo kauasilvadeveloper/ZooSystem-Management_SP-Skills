@@ -74,8 +74,8 @@
                 margin: 0.5em auto 0;
                 width: max-content;
                 font-weight: 600;
-                background-color: var(--green-color);
                 color: var(--white-color);
+                background-color: var(--brown-color);
                 border: none;
                 border-radius: 20px;
                 font-size: clamp(1.5vw, 1rem, 2rem);

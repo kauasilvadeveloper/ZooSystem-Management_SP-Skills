@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use \App\Http\Controllers\AuthController;
+use \App\Http\Controllers\AnimalController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -16,5 +17,5 @@ Route::get("/login",  [AuthController::class, "showLogin"])->name("login");
 Route::post("/login",  [AuthController::class, "login"])->name("login.auth");
 
 Route::middleware("auth")->group(function (){
-   Route::get("animals", fn() => response("acess route"))->name("animals");
+   Route::get("animals", [AnimalController::class, "index"])->name("animals");
 });

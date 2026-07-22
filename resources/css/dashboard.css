@@ -1,0 +1,84 @@
+.dashboard-section {
+    padding: 1em;
+    background-color: var(--yellow-color);
+
+    & header {
+
+        display: flex;
+        justify-content: center;
+        margin-bottom: 1em;
+
+        & h1 {
+            padding: 10px;
+            color: var(--white-color);
+            background-color: var(--brown-color);
+            width: max-content;
+            border-bottom: 4px solid var(--white-color);
+            border-right: 2px solid var(--white-color);
+
+            font-size: clamp(2.5vw, 2rem, 3rem);
+            text-align: center;
+            font-weight: 800;
+        }
+
+    }
+
+    & .table-container {
+        display: flex;
+        justify-content: center;
+
+        & table {
+            border-collapse: collapse;
+            border-radius: 10px;
+            background-color: var(--white-color);
+
+            & thead {
+                color: var(--white-color);
+                font-weight: bold;
+                background-color: var(--brown-color);
+            }
+
+            & th {
+                padding: 10px;
+            }
+
+            & th:last-of-type {
+                border-top-right-radius: 10px;
+            }
+
+            & th:first-of-type {
+                border-top-left-radius: 10px;
+            }
+
+            & td {
+                padding: 10px;
+                border: 1px solid var(--brown-color);
+                text-align: center;
+                vertical-align: middle;
+            }
+
+            & .actions-container {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 5px;
+            }
+
+            & button, a {
+                background-color: var(--orange-color);
+                border: none;
+                border-radius: 5px;
+                padding: 5px;
+                font-weight: 700;
+                font-size: 16px;
+                color: var(--white-color);
+                text-decoration: none;
+                transition: 0.2s;
+
+                &:hover {
+                    transform: scale(1.1);
+                }
+            }
+        }
+    }
+}
