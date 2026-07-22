@@ -18,7 +18,7 @@ Route::post("/login",  [AuthController::class, "login"])->name("login.auth");
 
 Route::middleware("auth")->group(function (){
     // Dashboard route
-   Route::get("animals", [AnimalController::class, "index"])->name("animals");
+   Route::get("animals", [AnimalController::class, "index"])->name("dashboard");
 
    //Create animal routes
    Route::get("animals/new", [AnimalController::class, "create"])->name("animal.create");

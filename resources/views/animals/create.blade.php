@@ -13,26 +13,41 @@
             <div>
                 <label for="name">Nome</label>
                 <input type="text" name="name" value="{{ old("name") }}">
+                @error('name')
+                <span style="color: red;">{{ $message }}</span>
+                @enderror
             </div>
 
             <div>
                 <label for="scientific_name">Nome científico</label>
                 <input type="text" name="scientific_name" value="{{ old("scientific_name") }}">
+                @error('scientific_name')
+                <span style="color: red;">{{ $message }}</span>
+                @enderror
             </div>
 
             <div>
                 <label for="description">Descrição</label>
                 <input type="text" name="description" value="{{ old("description") }}">
+                @error('description')
+                <span style="color: red;">{{ $message }}</span>
+                @enderror
             </div>
 
             <div>
                 <label for="size">Tamanho</label>
                 <input type="number" step="0.01" name="size" value="{{ old("size") }}">
+                @error('size')
+                <span style="color: red;">{{ $message }}</span>
+                @enderror
             </div>
 
             <div>
                 <label for="weight">Peso</label>
                 <input type="number" step="0.01" name="weight" value="{{ old("weight") }}">
+                @error('weight')
+                <span style="color: red;">{{ $message }}</span>
+                @enderror
             </div>
 
             <div>
@@ -46,6 +61,9 @@
                         @endif
                     @endforeach
                 </select>
+                @error('feed_class_id')
+                <span style="color: red;">{{ $message }}</span>
+                @enderror
             </div>
 
             <div>
@@ -59,6 +77,9 @@
                         @endif
                     @endforeach
                 </select>
+                @error('extinction_risk_id')
+                <span style="color: red;">{{ $message }}</span>
+                @enderror
             </div>
 
             <div>
@@ -72,6 +93,9 @@
                         @endif
                     @endforeach
                 </select>
+                @error('status_id')
+                <span style="color: red;">{{ $message }}</span>
+                @enderror
             </div>
 
             <div>
@@ -85,11 +109,21 @@
                         @endif
                     @endforeach
                 </select>
+                @error('category_id')
+                <span style="color: red;">{{ $message }}</span>
+                @enderror
             </div>
 
             <div>
                 <label for="images[]">Imagens</label>
                 <input type="file" multiple name="images[]" accept="image/*" id="">
+                @error('images' )
+                <span style="color: red;">{{ $message }}</span>
+                @enderror
+
+                @error('images.*')
+                <span style="color: red;">{{ $message }}</span>
+                @enderror
             </div>
 
             <button class="scale-button">Criar</button>

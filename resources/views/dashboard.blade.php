@@ -61,7 +61,7 @@
 
                 <div>
                     <button class="scale-button">Filtrar</button>
-                    <a href="{{route("animals")}}" class="scale-button">Limpar</a>
+                    <a href="{{route("dashboard")}}" class="scale-button">Limpar</a>
                 </div>
 
             </form>

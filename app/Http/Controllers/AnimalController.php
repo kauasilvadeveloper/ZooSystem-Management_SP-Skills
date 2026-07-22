@@ -6,6 +6,7 @@ use App\Models\Animal;
 use App\Http\Requests\StoreAnimalRequest;
 use App\Http\Requests\UpdateAnimalRequest;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 class AnimalController extends Controller
 {
@@ -72,7 +73,35 @@ class AnimalController extends Controller
 
     public function store(StoreAnimalRequest $request)
     {
-        //
+        $data = $request->validated();
+
+        return DB::transaction(function () use ($data, $request) {
+            $animal = Animal::create($data);
+
+            if ($request->hasFile('images')) {
+                $slugName = Str::slug($animal->name);
+                $pictures = [];
+
+                foreach ($request->file('images') as $index => $image) {
+                    $number = $index + 1;
+                    $extension = $image->getClientOriginalExtension();
+                    $fileName = "{$number}.{$extension}";
+
+                    $relativePath = $image->storeAs("animals/{$slugName}", $fileName, 'public');
+
+                    $pictures[] = [
+                        'animal_id'  => $animal->id,
+                        'filepath'   => $relativePath, // Salve o path relativo, NÃO a URL absoluta
+                    ];
+                }
+
+                DB::table("animal_pictures")->insert($pictures);
+            }
+
+            return redirect()
+                ->route('dashboard')
+                ->with('success', 'Animal criado com sucesso!');
+        });
     }
 
     public function show(Animal $animal)
