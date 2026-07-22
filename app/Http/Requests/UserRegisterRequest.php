@@ -45,9 +45,6 @@ class UserRegisterRequest extends FormRequest
             "password.string" => "Senha inválida",
             "password.max" => "O número máximo de caracteres é de 16",
             "password.confirmed" => "As senhas são divergentes!",
-
-
-
         ];
     }
 }

@@ -20,6 +20,32 @@ class AuthController extends Controller
 
         User::create($credentials);
 
-        return redirect()->route("register")->with("success", "Usuário criado com sucesso!");
+        return redirect()->route("login")->with("success", "Usuário criado com sucesso!");
+    }
+
+    public function showLogin()
+    {
+        if (auth()->check()) {
+            return redirect()->route("animals");
+        }
+
+        return view("login");
+    }
+
+    public function login(Request $request)
+    {
+        $credentials = $request->validate([
+            "email" => "required",
+            "password" => "required"
+        ], [
+            "email.required" => "O campo email é obrigatório",
+            "password.required" => "O campo senha é obrigatório",
+        ]);
+
+        if (!auth()->attempt($credentials)) {
+            return back()->withErrors(["error" => "Email ou Senha de acesso inválidos"]);
+        }
+
+        return redirect()->route("animals")->with("success", "Login efetuado com sucesso!");
     }
 }

@@ -7,7 +7,7 @@
         <h1>Bem vindo(a) ao ZooSystem Management</h1>
 
         <div>
-            <a href="">Acessar</a>
+            <a href="{{ route("login") }}">Acessar</a>
             <a href="{{ route("register") }}">Cadastrar</a>
         </div>
     </section>

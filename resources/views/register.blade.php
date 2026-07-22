@@ -2,7 +2,7 @@
 
 @section("content")
 
-    <section class="register-section">
+    <section class="auth-section">
 
         <div class="form-container">
 
