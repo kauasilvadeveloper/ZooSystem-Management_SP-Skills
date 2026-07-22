@@ -15,9 +15,16 @@
 </head>
 <body>
 @if (session('success'))
-    <div role="alert">
-        <span class="font-medium">Sucesso!</span> {{ session('success') }}
+    <div role="alert" class="success-alert" id="alert">
+        <span class="font-medium">{{ session('success') }}</span>
+        <button onclick="closeAlert()"> &#10005; </button>
     </div>
+
+    <script>
+        function closeAlert() {
+            document.getElementById("alert").style.display = "none"
+        }
+    </script>
 @endif
 
 @yield("content")

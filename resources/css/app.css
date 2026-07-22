@@ -19,3 +19,20 @@ body{
 button, a{
     cursor: pointer;
 }
+
+.success-alert{
+    z-index: 1000;
+    position: absolute;
+    right: 50px;
+    top: 50px;
+    padding: 1em;
+    background-color: var(--green-color);
+    color: var(--white-color);
+    border-bottom: 2px solid var(--white-color);
+
+    & button{
+        background: none;
+        border: none;
+        color: var(--white-color);
+    }
+}
