@@ -12,8 +12,12 @@ class AnimalController extends Controller
 
     public function index()
     {
+        $search = request("search");
+        $category_id = request("category_id");
+        $status_id = request("status_id");
+        $risk_id = request("risk_id");
 
-        $excludedAnimals = DB::table("excluded_animals")->get("animal_id");
+        $excludedAnimalsId = DB::table("excluded_animals")->get("animal_id");
 
         $query = DB::table("animals")
             ->join("feed_classes", "feed_classes.id", "feed_class_id")
@@ -27,12 +31,32 @@ class AnimalController extends Controller
                 "extinction_risks.name as risk_name",
                 "status.name as status_name",
             )
+            ->whereNotIn("animals.id", $excludedAnimalsId)
+            ->when($search, function ($query, $search) {
+                $query->where(function ($q) use ($search) {
+                    $q->where("animals.name", "like", "%{$search}%")
+                        ->orWhere("animals.scientific_name", "like", "%{$search}%");
+                });
+            })
+            ->when($category_id, fn($q, $v) => $q->where("animals.category_id", "=", $category_id))
+            ->when($status_id, fn($q, $v) => $q->where("animals.status_id", "=", $status_id))
+            ->when($risk_id, fn($q, $v) => $q->where("animals.extinction_risk_id", "=", $risk_id))
             ->orderBy("animals.status_id", "asc")
             ->orderBy("animals.name", "asc");
 
         $animals = $query->get();
 
-        return view("dashboard", compact("animals"));
+        foreach ($animals as $animal) {
+            $pictures = DB::table('animal_pictures')
+                ->where('animal_id', "=", $animal->id)->pluck('filepath');
+            $animal->pictures = $pictures;
+        }
+
+        $categories = DB::table("categories")->get();
+        $status = DB::table("status")->get();
+        $risks = DB::table("extinction_risks")->get();
+
+        return view("dashboard", compact("animals", "categories", "status", "risks"));
     }
 
 

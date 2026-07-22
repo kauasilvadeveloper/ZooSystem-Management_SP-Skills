@@ -7,6 +7,63 @@
         <header>
             <h1>Animais</h1>
 
+            <form class="animals-filter" method="get">
+                @csrf
+
+                <div>
+                    <label for="search">Nome e/ou Nome científico</label>
+                    <input type="text" value="{{request("search")}}" name="search">
+                </div>
+
+                <div>
+                    <label for="category_id">Categoria</label>
+                    <select name="category_id" id="">
+                        <option value="">Todos</option>
+                        @foreach($categories as $category)
+                            @if(request("category_id") == $category->id)
+                                <option value="{{ $category->id  }}" selected>{{$category->name}}</option>
+                            @else
+                                <option value="{{ $category->id  }}">{{$category->name}}</option>
+                            @endif
+                        @endforeach
+                    </select>
+                </div>
+
+                <div>
+                    <label for="risk_id">Risco de extinção</label>
+                    <select name="risk_id" id="">
+                        <option value="">Todos</option>
+                        @foreach($risks as $risk)
+                            @if(request("risk_id") == $risk->id)
+                                <option value="{{ $risk->id  }}" selected>{{$risk->name}}</option>
+                            @else
+                                <option value="{{ $risk->id  }}">{{$risk->name}}</option>
+                            @endif
+                        @endforeach
+                    </select>
+                </div>
+
+                <div>
+                    <label for="status_id">Status de operação</label>
+                    <select name="status_id" id="">
+                        <option value="">Todos</option>
+                        @foreach($status as $stat)
+                            @if(request("status_id") == $stat->id)
+                                <option value="{{ $stat->id  }}" selected>{{$stat->name}}</option>
+                            @else
+                                <option value="{{ $stat->id  }}">{{$stat->name}}</option>
+                            @endif
+                        @endforeach
+                    </select>
+                </div>
+
+                <div>
+                    <button>Filtrar</button>
+                    <a href="{{route("animals")}}">Limpar</a>
+                </div>
+
+            </form>
+
         </header>
 
         <div class="table-container">

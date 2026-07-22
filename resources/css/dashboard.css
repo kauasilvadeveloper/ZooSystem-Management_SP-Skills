@@ -1,12 +1,14 @@
 .dashboard-section {
-    padding: 1em;
+    min-height: 100vh;
     background-color: var(--yellow-color);
 
     & header {
-
+        padding-top: 1em;
         display: flex;
-        justify-content: center;
+        flex-direction: column;
+        align-items: center;
         margin-bottom: 1em;
+        gap: 1em;
 
         & h1 {
             padding: 10px;
@@ -19,6 +21,47 @@
             font-size: clamp(2.5vw, 2rem, 3rem);
             text-align: center;
             font-weight: 800;
+        }
+
+        .animals-filter {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 1em;
+
+            background-color: var(--white-color);
+            color: var(--brown-color);
+            border-radius: 20px;
+
+            & div {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 5px;
+
+                & label{
+                    font-weight: 600;
+                }
+
+                & input, select{
+                    width: 100%;
+                    border: 2px solid var(--brown-color);
+                    border-radius: 5px;
+                }
+
+                & button, a{
+                    background-color: var(--brown-color);
+                    color: var(--white-color);
+                    font-size: 16px;
+                    border: none;
+                    font-weight: 600;
+                    text-decoration: none;
+                    padding: 5px;
+                    border-radius: 5px;
+                }
+
+
+            }
         }
 
     }
