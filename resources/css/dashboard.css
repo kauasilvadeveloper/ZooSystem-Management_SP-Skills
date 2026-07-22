@@ -39,17 +39,17 @@
                 align-items: center;
                 gap: 5px;
 
-                & label{
+                & label {
                     font-weight: 600;
                 }
 
-                & input, select{
+                & input, select {
                     width: 100%;
                     border: 2px solid var(--brown-color);
                     border-radius: 5px;
                 }
 
-                & button, a{
+                & button, a {
                     background-color: var(--brown-color);
                     color: var(--white-color);
                     font-size: 16px;
@@ -117,11 +117,21 @@
                 color: var(--white-color);
                 text-decoration: none;
                 transition: 0.2s;
-
-                &:hover {
-                    transform: scale(1.1);
-                }
             }
         }
     }
+}
+
+.btn-create {
+    position: absolute;
+    top: 1em;
+    left: 1em;
+    padding: 10px;
+
+    border-radius: 10px;
+    background-color: var(--green-color);
+    color: var(--white-color);
+    font-weight: 600;
+    font-size: clamp(1.5vw, 1.5rem, 2rem);
+    text-decoration: none;
 }

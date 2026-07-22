@@ -47,7 +47,7 @@
                     <input type="checkbox" name="maskCheckBox" id="maskCheckBox" onclick="showPassword()">
                 </div>
 
-                <button>Cadastrar</button>
+                <button class="scale-button">Cadastrar</button>
 
             </form>
         </div>

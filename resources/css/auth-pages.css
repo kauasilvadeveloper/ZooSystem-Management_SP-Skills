@@ -81,9 +81,6 @@
                 font-size: clamp(1.5vw, 1rem, 2rem);
                 transition: 0.5s;
 
-                &:hover {
-                    transform: scale(1.1);
-                }
             }
         }
     }

@@ -4,6 +4,8 @@
 
     <section class="dashboard-section">
 
+        <a href="{{route("animal.create")}}" class="btn-create scale-button">Criar animal</a>
+
         <header>
             <h1>Animais</h1>
 
@@ -58,8 +60,8 @@
                 </div>
 
                 <div>
-                    <button>Filtrar</button>
-                    <a href="{{route("animals")}}">Limpar</a>
+                    <button class="scale-button">Filtrar</button>
+                    <a href="{{route("animals")}}" class="scale-button">Limpar</a>
                 </div>
 
             </form>
@@ -97,9 +99,9 @@
                         @endphp
                         <td style="background-color: {{$color}}; color: var(--white-color); font-weight: bold">{{$animal->risk_name}}</td>
                         <td class="actions-container">
-                            <a href="" style="background-color: var(--orange-color)">Editar</a>
-                            <button style="background-color: var(--green-color)">Visualizar</button>
-                            <form action="" method="post">
+                            <a href="" style="background-color: var(--orange-color)" class="scale-button">Editar</a>
+                            <button style="background-color: var(--green-color)" class="scale-button">Visualizar</button>
+                            <form action="" method="post" class="scale-button">
                                 @method('DELETE')
                                 @csrf
                                 <button style="background-color: red">Excluir</button>

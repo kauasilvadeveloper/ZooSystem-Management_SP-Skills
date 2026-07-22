@@ -1,6 +1,7 @@
 @import './landing.css';
 @import './auth-pages.css';
 @import './dashboard.css';
+@import './animal-forms.css';
 
 :root{
     --green-color: #064101;
@@ -18,6 +19,14 @@ body{
 
 button, a{
     cursor: pointer;
+}
+
+.scale-button{
+    transition: 0.2s;
+
+    &:hover{
+        scale: 1.1;
+    }
 }
 
 .success-alert{

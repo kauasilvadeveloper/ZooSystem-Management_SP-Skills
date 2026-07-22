@@ -26,7 +26,7 @@
                     @enderror
                 </div>
 
-                <button>Acessar</button>
+                <button class="scale-button">Acessar</button>
 
             </form>
         </div>

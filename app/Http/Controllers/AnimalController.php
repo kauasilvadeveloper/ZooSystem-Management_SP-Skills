@@ -62,7 +62,12 @@ class AnimalController extends Controller
 
     public function create()
     {
-        //
+        $categories = DB::table("categories")->get();
+        $feeds = DB::table("feed_classes")->get();
+        $status = DB::table("status")->get();
+        $risks = DB::table("extinction_risks")->get();
+
+        return view("animals.create", compact("feeds", "categories", "status", "risks"));
     }
 
     public function store(StoreAnimalRequest $request)
