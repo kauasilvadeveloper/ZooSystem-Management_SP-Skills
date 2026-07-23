@@ -98,8 +98,10 @@
                             elseif ($animal->extinction_risk_id == 4){ $color = "#af2e2e";}
                         @endphp
                         <td style="background-color: {{$color}}; color: var(--white-color); font-weight: bold">{{$animal->risk_name}}</td>
+
+
                         <td class="actions-container">
-                            <a href="" style="background-color: var(--orange-color)" class="scale-button">Editar</a>
+                            <a href="{{route("animal.edit", $animal->id)}}" style="background-color: var(--orange-color)" class="scale-button">Editar</a>
                             <button style="background-color: var(--green-color)" class="scale-button">Visualizar</button>
                             <form action="" method="post" class="scale-button">
                                 @method('DELETE')

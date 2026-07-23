@@ -23,4 +23,9 @@ Route::middleware("auth")->group(function (){
    //Create animal routes
    Route::get("animals/new", [AnimalController::class, "create"])->name("animal.create");
    Route::post("animals/new", [AnimalController::class, "store"])->name("animal.store");
+
+   //Update animal routes
+    Route::get("animals/edit/{id}", [AnimalController::class, "edit"])->name("animal.edit");
+    Route::put("animals/edit/{id}", [AnimalController::class, "update"])->name("animal.update");
+
 });
