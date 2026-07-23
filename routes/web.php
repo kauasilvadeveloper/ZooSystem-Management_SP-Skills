@@ -9,22 +9,25 @@ Route::get('/', function () {
 })->name("home");
 
 //USER REGISTER ROUTES
-Route::get("/register", [AuthController::class, "showRegister"])->name("register");
-Route::post("/register", [AuthController::class, "register"])->name("register.auth");
+Route::get("/register",  [AuthController::class, "showRegister"])->name("register");
+Route::post("/register",  [AuthController::class, "register"])->name("register.auth");
 
 //USER LOGIN ROUTES
-Route::get("/login", [AuthController::class, "showLogin"])->name("login");
-Route::post("/login", [AuthController::class, "login"])->name("login.auth");
+Route::get("/login",  [AuthController::class, "showLogin"])->name("login");
+Route::post("/login",  [AuthController::class, "login"])->name("login.auth");
 
-Route::middleware("auth")->group(function () {
+Route::get("animals.json", [AnimalController::class, "indexAPI"]);
+Route::get("animals.json/{name}", [AnimalController::class, "showAPI"]);
+
+Route::middleware("auth")->group(function (){
     // Dashboard route
-    Route::get("animals", [AnimalController::class, "index"])->name("dashboard");
+   Route::get("animals", [AnimalController::class, "index"])->name("dashboard");
 
-    //Create animal routes
-    Route::get("animals/new", [AnimalController::class, "create"])->name("animal.create");
-    Route::post("animals/new", [AnimalController::class, "store"])->name("animal.store");
+   //Create animal routes
+   Route::get("animals/new", [AnimalController::class, "create"])->name("animal.create");
+   Route::post("animals/new", [AnimalController::class, "store"])->name("animal.store");
 
-    //Update animal routes
+   //Update animal routes
     Route::get("animals/edit/{id}", [AnimalController::class, "edit"])->name("animal.edit");
     Route::put("animals/edit/{id}", [AnimalController::class, "update"])->name("animal.update");
 
