@@ -12,7 +12,7 @@ class UpdateAnimalRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -23,7 +23,13 @@ class UpdateAnimalRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            "description" => "required|max:250",
+            "size" => "required|numeric|decimal:0,2",
+            "weight" => "required|numeric|decimal:0,2",
+            "status_id" => "required",
+            "removed_pictures" => "nullable|array|max:5",
+            "images" => "nullable|array|max:5",
+            "images.*" => "nullable|image",
         ];
     }
 }

@@ -6,6 +6,7 @@ use App\Models\Animal;
 use App\Http\Requests\StoreAnimalRequest;
 use App\Http\Requests\UpdateAnimalRequest;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class AnimalController extends Controller
@@ -109,17 +110,80 @@ class AnimalController extends Controller
         //
     }
 
-    public function edit(Animal $animal)
+    public function edit($id)
     {
-        //
+        $status = DB::table('status')->get();
+        $animal = Animal::findOrFail($id);
+        $pictures = DB::table('animal_pictures')
+            ->where('animal_id', "=", $animal->id)->get();
+
+        return view('animals.update', compact('status', 'animal', "pictures"));
     }
 
 
-    public function update(UpdateAnimalRequest $request, Animal $animal)
+    public function update(UpdateAnimalRequest $request, int $id)
     {
-        //
-    }
+        $data = $request->validated();
 
+        return DB::transaction(function () use ($data, $request, $id) {
+            $animal = Animal::findOrFail($id);
+
+            // 1. Remoção de Imagens Selecionadas
+            if (!empty($data['removed_pictures'])) {
+                $imagesToDelete = DB::table('animal_pictures')
+                    ->whereIn('id', $data['removed_pictures'])
+                    ->where('animal_id', $animal->id)
+                    ->get(['id', 'filepath']);
+
+                if ($imagesToDelete->isNotEmpty()) {
+                    Storage::disk('public')->delete($imagesToDelete->pluck('filepath')->toArray());
+
+                    DB::table('animal_pictures')
+                        ->whereIn('id', $imagesToDelete->pluck('id'))
+                        ->delete();
+                }
+            }
+
+            // 2. Adição de Novas Imagens
+            if ($request->hasFile('images')) {
+                $currentCount = DB::table('animal_pictures')
+                    ->where('animal_id', $animal->id)
+                    ->count();
+
+                $newFiles = $request->file('images');
+
+                if (($currentCount + count($newFiles)) > 5) {
+                    return back()->withErrors(['images' => 'O limite máximo de 5 imagens por animal foi excedido.']);
+                }
+
+                $slugName = Str::slug($animal->name);
+                $newRecords = [];
+
+                foreach ($newFiles as $image) {
+                    // Generates non-colliding unique filenames avoiding race conditions/index recalculations
+                    $fileName = Str::uuid()->toString() . '.' . $image->getClientOriginalExtension();
+                    $relativePath = $image->storeAs("animals/{$slugName}", $fileName, 'public');
+
+                    $newRecords[] = [
+                        'animal_id'  => $animal->id,
+                        'filepath'   => $relativePath,
+                    ];
+                }
+
+                DB::table('animal_pictures')->insert($newRecords);
+            }
+
+            // 3. Atualização dos Dados Principais
+            $animal->update([
+                'description' => $data['description'],
+                'size'        => $data['size'],
+                'weight'      => $data['weight'],
+                'status_id'   => $data['status_id'],
+            ]);
+
+            return redirect()->route('dashboard')->with('success', 'Animal atualizado com sucesso.');
+        });
+    }
 
     public function destroy(Animal $animal)
     {
