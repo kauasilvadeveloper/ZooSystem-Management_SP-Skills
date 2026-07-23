@@ -103,8 +103,11 @@
                         <td class="actions-container">
                             <a href="{{route("animal.edit", $animal->id)}}"
                                style="background-color: var(--orange-color)" class="scale-button">Editar</a>
-                            <button style="background-color: var(--green-color)" class="scale-button">Visualizar
+
+                            <button style="background-color: var(--green-color)" class="scale-button"
+                                    onclick="viewAnimal({{$animal->id}})">Visualizar
                             </button>
+
                             <form action="{{ route('animals.delete', $animal->id) }}"
                                   method="POST" class="scale-button"
                                   onsubmit="return confirm('Deseja mesmo deletar {{ $animal->name }}?');">
@@ -113,13 +116,61 @@
                                 <button type="submit" style="background-color: red">Excluir</button>
                             </form>
                         </td>
+
+
+                        <dialog id="modal-{{$animal->id}}" class="animal-modal">
+                            <header>
+                                <h2>{{$animal->name}}</h2>
+                                <button type="button" onclick="document.getElementById('modal-{{$animal->id}}').close(); location.reload();">
+                                    &#10005;
+                                </button>
+                            </header>
+
+                            <ul>
+                                <li><strong>Nome:</strong> {{$animal->scientific_name}}</li>
+                                <li><strong>Nome científico:</strong> {{$animal->description}}</li>
+                                <li><strong>Tamanho:</strong> {{$animal->size}}</li>
+                                <li><strong>Peso:</strong> {{$animal->weight}}</li>
+                                <li><strong>Classificação alimentar:</strong> {{$animal->feed_name}}</li>
+                                <li><strong>Risco de extinção:</strong> {{$animal->risk_name}}</li>
+                                <li><strong>Categoria do Animal:</strong> {{$animal->category_name}}</li>
+                                <li><strong>Status atual de operação:</strong> {{$animal->status_name}}</li>
+                            </ul>
+
+                            <div class="pictures-container">
+                                @forelse($animal->pictures as $picture)
+                                    <img src="{{$picture}}" alt="">
+                                @empty
+                                    <p>Nenhuma imagem cadastrada para este animal.</p>
+                                @endforelse
+                            </div>
+
+                        </dialog>
                     </tr>
                 @endforeach
                 </tbody>
             </table>
         </div>
-
-
     </section>
+
+    <script>
+        async function viewAnimal(modalId) {
+            const modal = document.getElementById(`modal-${modalId}`);
+            if (modal) modal.showModal();
+
+            try {
+                await fetch(`/animals/${modalId}/visit`, {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    }
+                });
+            } catch (error) {
+                console.error('Erro ao contabilizar visita:', error);
+            }
+        }
+    </script>
 
 @endsection

@@ -122,6 +122,60 @@
     }
 }
 
+.animal-modal {
+    background-color: var(--white-color);
+    border: 6px solid var(--orange-color);
+    border-radius: 20px;
+    width: 50%;
+
+    & header {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+
+        & h2 {
+            color: var(--green-color);
+            font-weight: 800;
+            font-size: clamp(1.5vw, 2rem, 3rem);
+        }
+    }
+
+    & ul {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+
+        & strong{
+            font-weight: 800;
+            color: var(--brown-color);
+        }
+    }
+
+    & .pictures-container {
+
+        margin: 1em 0;
+        width: 100%;
+        overflow-y: hidden;
+        overflow-x: scroll;
+        scroll-snap-type: x mandatory;
+        gap: 16px;
+        display: flex;
+
+        & p {
+            margin: 0 auto;
+        }
+        & img {
+            flex: 0 0 auto;
+            width: 300px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+
+            scroll-snap-align: start;
+        }
+    }
+}
+
 .btn-create {
     position: absolute;
     top: 1em;

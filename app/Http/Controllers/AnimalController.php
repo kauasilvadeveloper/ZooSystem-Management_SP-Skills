@@ -105,9 +105,11 @@ class AnimalController extends Controller
         });
     }
 
-    public function show(Animal $animal)
+    public function incrementVisits(int $id)
     {
-        //
+        DB::table("animals")->where("id", "=", $id)->increment("visits");
+
+        return response()->json(['success' => true]);
     }
 
     public function edit($id)
