@@ -217,7 +217,6 @@ class AnimalController extends Controller
     }
 
     //API
-
     public function indexAPI()
     {
         $max_size = request('max_size');
@@ -225,6 +224,7 @@ class AnimalController extends Controller
         $max_weight = request('max_weight');
         $min_weight = request('min_weight');
         $category_id = request('category_id');
+        $risk_acronym = request('risk');
         $sort_by = request('sort_by') == "asc" ? "asc" : "desc";
 
         $query = DB::table('animals')
@@ -246,6 +246,7 @@ class AnimalController extends Controller
             ->when($max_weight, fn($q, $v) => $q->where("animals.weight", "<=", $v))
             ->when($min_weight, fn($q, $v) => $q->where("animals.weight", ">=", $v))
             ->when($category_id, fn($q, $v) => $q->where("animals.category_id", "=", $v))
+            ->when($risk_acronym, fn($q, $v) => $q->where("extinction_risks.acronym", "=", $v))
             ->orderBy('animals.status_id', 'asc')
             ->orderBy('animals.visits', $sort_by);
 
@@ -264,5 +265,50 @@ class AnimalController extends Controller
                 "prev_page_url" => $animals->previousPageUrl(),
             ]
         ]);
+    }
+
+    public function showAPI($name)
+    {
+
+        $query = DB::table('animals')
+            ->join('categories', "categories.id", "=", "animals.category_id")
+            ->join('status', "status.id", "=", "animals.status_id")
+            ->join('extinction_risks', "extinction_risks.id", "=", "animals.extinction_risk_id")
+            ->join('feed_classes', "feed_classes.id", "=", "animals.feed_class_id")
+            ->select(
+                "animals.*",
+                "status.name as status_name",
+                "categories.name as category_name",
+                "extinction_risks.name as risk_name",
+                "extinction_risks.acronym as risk_acronym",
+                "feed_classes.name as feed_name",
+            )
+            ->whereNot('animals.status_id', "=", 2)
+            ->where("animals.name", "=", $name);
+
+        $animal = $query->first();
+
+        if (! isset($animal)){
+            return response()->json(
+                ["data" => "nenhum animal com esse nome"]
+            );
+        }
+
+        if ($animal->extinction_risk_id == 4) {
+            $animal->notice = "Este animal está criticamente ameaçado de extinção";
+        }
+
+        $pictures = DB::table('animal_pictures')
+            ->where("animal_id", "=", $animal->id)->pluck('filepath')->toArray();
+
+        $animal->pictures = $pictures;
+
+        DB::table("animals")->where("id", "=", $animal->id)->increment("visits");
+
+        $animalData = (new AnimalResource($animal))->resolve();
+
+        return response()->json(
+            $animalData
+        );
     }
 }
