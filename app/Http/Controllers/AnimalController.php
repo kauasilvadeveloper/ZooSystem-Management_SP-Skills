@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\AnimalResource;
 use App\Models\Animal;
 use App\Http\Requests\StoreAnimalRequest;
 use App\Http\Requests\UpdateAnimalRequest;
@@ -105,11 +106,6 @@ class AnimalController extends Controller
         });
     }
 
-    public function show(Animal $animal)
-    {
-        //
-    }
-
     public function edit($id)
     {
         $status = DB::table('status')->get();
@@ -119,7 +115,6 @@ class AnimalController extends Controller
 
         return view('animals.update', compact('status', 'animal', "pictures"));
     }
-
 
     public function update(UpdateAnimalRequest $request, int $id)
     {
@@ -219,5 +214,55 @@ class AnimalController extends Controller
 
             return redirect()->route('dashboard')->with('success', 'Animal movido para os arquivos.');
         });
+    }
+
+    //API
+
+    public function indexAPI()
+    {
+        $max_size = request('max_size');
+        $min_size = request('min_size');
+        $max_weight = request('max_weight');
+        $min_weight = request('min_weight');
+        $category_id = request('category_id');
+        $sort_by = request('sort_by') == "asc" ? "asc" : "desc";
+
+        $query = DB::table('animals')
+            ->join('categories', "categories.id", "=", "animals.category_id")
+            ->join('status', "status.id", "=", "animals.status_id")
+            ->join('extinction_risks', "extinction_risks.id", "=", "animals.extinction_risk_id")
+            ->join('feed_classes', "feed_classes.id", "=", "animals.feed_class_id")
+            ->select(
+                "animals.*",
+                "status.name as status_name",
+                "categories.name as category_name",
+                "extinction_risks.name as risk_name",
+                "extinction_risks.acronym as risk_acronym",
+                "feed_classes.name as feed_name",
+            )
+            ->whereNot('animals.status_id', "=", 2)
+            ->when($max_size, fn($q, $v) => $q->where("animals.size", "<=", $v))
+            ->when($min_size, fn($q, $v) => $q->where("animals.size", ">=", $v))
+            ->when($max_weight, fn($q, $v) => $q->where("animals.weight", "<=", $v))
+            ->when($min_weight, fn($q, $v) => $q->where("animals.weight", ">=", $v))
+            ->when($category_id, fn($q, $v) => $q->where("animals.category_id", "=", $v))
+            ->orderBy('animals.status_id', 'asc')
+            ->orderBy('animals.visits', $sort_by);
+
+
+        $animals = $query->paginate(10);
+
+        $animalData = AnimalResource::collection($animals->items())->resolve();
+
+        return response()->json([
+            "data" => $animalData,
+            "pagination" => [
+                "current_page" => $animals->currentPage(),
+                "total_pages" => $animals->lastPage(),
+                "per_page" => $animals->perPage(),
+                "next_page_url" => $animals->nextPageUrl(),
+                "prev_page_url" => $animals->previousPageUrl(),
+            ]
+        ]);
     }
 }

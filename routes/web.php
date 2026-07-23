@@ -16,6 +16,9 @@ Route::post("/register",  [AuthController::class, "register"])->name("register.a
 Route::get("/login",  [AuthController::class, "showLogin"])->name("login");
 Route::post("/login",  [AuthController::class, "login"])->name("login.auth");
 
+Route::get("animals.json", [AnimalController::class, "indexAPI"]);
+
+
 Route::middleware("auth")->group(function (){
     // Dashboard route
    Route::get("animals", [AnimalController::class, "index"])->name("dashboard");
