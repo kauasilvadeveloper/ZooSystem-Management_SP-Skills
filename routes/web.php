@@ -28,4 +28,6 @@ Route::middleware("auth")->group(function (){
     Route::get("animals/edit/{id}", [AnimalController::class, "edit"])->name("animal.edit");
     Route::put("animals/edit/{id}", [AnimalController::class, "update"])->name("animal.update");
 
+    //Delete animal route
+    Route::delete("animals/delete/{id}", [AnimalController::class, "destroy"])->name("animals.delete");
 });

@@ -101,12 +101,16 @@
 
 
                         <td class="actions-container">
-                            <a href="{{route("animal.edit", $animal->id)}}" style="background-color: var(--orange-color)" class="scale-button">Editar</a>
-                            <button style="background-color: var(--green-color)" class="scale-button">Visualizar</button>
-                            <form action="" method="post" class="scale-button">
+                            <a href="{{route("animal.edit", $animal->id)}}"
+                               style="background-color: var(--orange-color)" class="scale-button">Editar</a>
+                            <button style="background-color: var(--green-color)" class="scale-button">Visualizar
+                            </button>
+                            <form action="{{ route('animals.delete', $animal->id) }}"
+                                  method="POST" class="scale-button"
+                                  onsubmit="return confirm('Deseja mesmo deletar {{ $animal->name }}?');">
                                 @method('DELETE')
                                 @csrf
-                                <button style="background-color: red">Excluir</button>
+                                <button type="submit" style="background-color: red">Excluir</button>
                             </form>
                         </td>
                     </tr>

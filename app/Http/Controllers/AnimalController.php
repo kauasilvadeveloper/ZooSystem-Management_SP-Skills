@@ -19,7 +19,7 @@ class AnimalController extends Controller
         $status_id = request("status_id");
         $risk_id = request("risk_id");
 
-        $excludedAnimalsId = DB::table("excluded_animals")->get("animal_id");
+        $excludedAnimalsId = DB::table("excluded_animals")->pluck("animal_id");
 
         $query = DB::table("animals")
             ->join("feed_classes", "feed_classes.id", "feed_class_id")
@@ -185,8 +185,39 @@ class AnimalController extends Controller
         });
     }
 
-    public function destroy(Animal $animal)
+    public function destroy(int $id)
     {
-        //
+        return DB::transaction(function () use ($id) {
+            $animal = Animal::findOrFail($id);
+            $slugName = Str::slug($animal->name);
+
+            $sourceDir = "animals/{$slugName}";
+            $targetDir = "animals/excluded_animals/{$slugName}";
+
+            $pictures = DB::table('animal_pictures')
+                ->where('animal_id', $animal->id)
+                ->pluck('filepath');
+
+            foreach ($pictures as $filepath) {
+                if (Storage::disk('public')->exists($filepath)) {
+                    $fileName = basename($filepath);
+                    Storage::disk('public')->move($filepath, "{$targetDir}/{$fileName}");
+                }
+            }
+
+            Storage::disk('public')->deleteDirectory($sourceDir);
+
+            DB::table('animal_pictures')
+                ->where('animal_id', $animal->id)
+                ->delete();
+
+            $animal->update(['status_id' => 2]);
+
+            DB::table('excluded_animals')->insert([
+                'animal_id'  => $animal->id,
+            ]);
+
+            return redirect()->route('dashboard')->with('success', 'Animal movido para os arquivos.');
+        });
     }
 }
