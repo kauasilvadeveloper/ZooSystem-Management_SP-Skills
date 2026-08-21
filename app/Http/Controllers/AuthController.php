@@ -46,6 +46,6 @@ class AuthController extends Controller
             return back()->withErrors(["error" => "Email ou Senha de acesso inválidos"]);
         }
 
-        return redirect()->route("animals")->with("success", "Login efetuado com sucesso!");
+        return redirect()->route("dashboard")->with("success", "Login efetuado com sucesso!");
     }
 }

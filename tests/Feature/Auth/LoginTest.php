@@ -9,16 +9,16 @@ test('renders the login view for unauthenticated users', function () {
         ->assertViewIs('login');
 });
 
-test('redirects authenticated users to the animals page', function () {
+test('redirects authenticated users to the dashboard page', function () {
     $user = User::factory()->create();
 
     $this->actingAs($user)
         ->get(route('login'))
-        ->assertRedirect(route('animals'));
+        ->assertRedirect(route('dashboard'));
 });
 
 // --- AUTHENTICATION PROCESS ---
-test('authenticates user and redirects to animals page with valid credentials', function () {
+test('authenticates user and redirects to dashboard page with valid credentials', function () {
     $user = User::factory()->create([
         'email' => 'dev@zoodata.com',
         'password' => bcrypt('password123'),
@@ -29,7 +29,7 @@ test('authenticates user and redirects to animals page with valid credentials', 
         'password' => 'password123',
     ]);
 
-    $response->assertRedirect(route('animals'))
+    $response->assertRedirect(route('dashboard'))
         ->assertSessionHas('success', 'Login efetuado com sucesso!');
 
     $this->assertAuthenticatedAs($user);
