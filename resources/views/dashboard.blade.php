@@ -139,7 +139,7 @@
 
                             <div class="pictures-container">
                                 @forelse($animal->pictures as $picture)
-                                    <img src="{{$picture}}" alt="">
+                                    <img src="{{ asset('storage/'. $picture)}}" alt="">
                                 @empty
                                     <p>Nenhuma imagem cadastrada para este animal.</p>
                                 @endforelse
