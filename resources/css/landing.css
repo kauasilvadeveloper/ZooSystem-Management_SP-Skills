@@ -1,11 +1,53 @@
-.landing-section {
+.welcome-image {
+    height: 100%;
+    object-fit: cover;
+    width: calc(100% - 8px);
+    animation: slideFromLeft 1s ease-out forwards;
+    border-right: 8px solid var(--yellow-color);
 
+    &:last-of-type {
+        border-right: none;
+        border-left: 8px solid var(--yellow-color);
+        object-position: left 20%;
+        animation-name: slideFromRight;
+    }
+}
+
+@keyframes slideFromLeft {
+    from {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideFromRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.landing-section {
+    overflow-x: hidden;
     height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 30px;
+    display: grid;
+    grid-template-columns: 20% 60% 20%;
+
+    & .landing-container {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
 
     & h1 {
         padding: 0 10px 15px;
@@ -27,7 +69,6 @@
             color: var(--white-color);
             background-color: var(--brown-color);
             border-radius: 20px;
-            transition: 0.25s;
 
         }
     }
