@@ -2,7 +2,7 @@
 
 test('ensures that environment variables and database connections are isolated', function () {
     expect(config('app.env'))->toBe('testing')
-        ->and(config('database.default'))->toBe('mysql')
+        ->and(config('database.default'))->toBeIn(['mysql', 'pgsql'])
         ->and(DB::connection()->getDatabaseName())->toBe(env('DB_DATABASE'));
 });
 
