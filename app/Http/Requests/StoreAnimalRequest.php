@@ -23,17 +23,17 @@ class StoreAnimalRequest extends FormRequest
     public function rules(): array
     {
         return [
-            "name" => "required|string|unique:animals,name",
-            "scientific_name" => "required|string|unique:animals,scientific_name",
-            "description" => "required|string|max:250",
-            "size" => "required|numeric|decimal:0,2",
-            "weight" => "required|numeric|decimal:0,2",
-            "feed_class_id" => "required|integer",
-            "extinction_risk_id" => "required|integer",
-            "status_id" => "required|integer",
-            "category_id" => "required|integer",
-            "images" => "required|array|max:5",
-            "images.*" => "image|mimes:png,jpg,jpeg|max:4096",
+            'name' => 'required|string|unique:animals,name',
+            'scientific_name' => 'required|string|unique:animals,scientific_name',
+            'description' => 'required|string|max:250',
+            'size' => 'required|numeric|decimal:0,2',
+            'weight' => 'required|numeric|decimal:0,2',
+            'feed_class_id' => 'required|integer',
+            'extinction_risk_id' => 'required|integer',
+            'status_id' => 'required|integer',
+            'category_id' => 'required|integer',
+            'images' => 'required|array|max:5',
+            'images.*' => 'image|mimes:png,jpg,jpeg|max:4096',
         ];
     }
 
@@ -78,5 +78,4 @@ class StoreAnimalRequest extends FormRequest
             'images.*.max' => 'Cada imagem não pode ultrapassar o tamanho máximo de 4MB.',
         ];
     }
-
 }

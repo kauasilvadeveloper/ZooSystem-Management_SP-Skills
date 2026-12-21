@@ -14,42 +14,42 @@ class AnimalResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        if (isset($this->notice) || isset($this->pictures)){
+        if (isset($this->notice) || isset($this->pictures)) {
             return [
-                "name" => [
-                    "common" => $this->name,
-                    "scientific" => $this->scientific_name,
+                'name' => [
+                    'common' => $this->name,
+                    'scientific' => $this->scientific_name,
                 ],
-                "description" => $this->description,
-                "measures" => [
-                    "size" => $this->size,
-                    "weight" => $this->weight,
+                'description' => $this->description,
+                'measures' => [
+                    'size' => $this->size,
+                    'weight' => $this->weight,
                 ],
-                "feed_class" => $this->feed_name,
-                "extinction_risk" => [
-                    "description" => $this->risk_name,
-                    "acronym" => $this->risk_acronym,
+                'feed_class' => $this->feed_name,
+                'extinction_risk' => [
+                    'description' => $this->risk_name,
+                    'acronym' => $this->risk_acronym,
                 ],
-                "notice" => $this->when(isset($this->notice), fn() => $this->notice),
-                "pictures" => $this->pictures
+                'notice' => $this->when(isset($this->notice), fn () => $this->notice),
+                'pictures' => $this->pictures,
             ];
         }
 
         return [
-            "name" => [
-                "common" => $this->name,
-                "scientific" => $this->scientific_name,
+            'name' => [
+                'common' => $this->name,
+                'scientific' => $this->scientific_name,
             ],
-            "description" => $this->description,
-            "measures" => [
-                "size" => $this->size,
-                "weight" => $this->weight,
+            'description' => $this->description,
+            'measures' => [
+                'size' => $this->size,
+                'weight' => $this->weight,
             ],
-            "feed_class" => $this->feed_name,
-            "extinction_risk" => [
-                "description" => $this->risk_name,
-                "acronym" => $this->risk_acronym,
-            ]
+            'feed_class' => $this->feed_name,
+            'extinction_risk' => [
+                'description' => $this->risk_name,
+                'acronym' => $this->risk_acronym,
+            ],
         ];
     }
 }

@@ -41,7 +41,7 @@ return [
         'animals' => [
             'driver' => 'local',
             'root' => storage_path('app/public/animals'),
-            'url' => env('APP_URL') . '/storage/animals',
+            'url' => env('APP_URL').'/storage/animals',
             'visibility' => 'public',
             'throw' => false,
         ],
@@ -49,7 +49,7 @@ return [
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),
-            'url' => rtrim(env('APP_URL', 'http://localhost'), '/') . '/storage',
+            'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/storage',
             'visibility' => 'public',
             'throw' => false,
             'report' => false,

@@ -8,10 +8,9 @@ use Illuminate\Http\Request;
 
 class AuthController extends Controller
 {
-
     public function showRegister()
     {
-        return view("register");
+        return view('register');
     }
 
     public function register(UserRegisterRequest $request)
@@ -20,32 +19,32 @@ class AuthController extends Controller
 
         User::create($credentials);
 
-        return redirect()->route("login")->with("success", "Usuário criado com sucesso!");
+        return redirect()->route('login')->with('success', 'Usuário criado com sucesso!');
     }
 
     public function showLogin()
     {
         if (auth()->check()) {
-            return redirect()->route("dashboard");
+            return redirect()->route('dashboard');
         }
 
-        return view("login");
+        return view('login');
     }
 
     public function login(Request $request)
     {
         $credentials = $request->validate([
-            "email" => "required",
-            "password" => "required"
+            'email' => 'required',
+            'password' => 'required',
         ], [
-            "email.required" => "O campo email é obrigatório",
-            "password.required" => "O campo senha é obrigatório",
+            'email.required' => 'O campo email é obrigatório',
+            'password.required' => 'O campo senha é obrigatório',
         ]);
 
-        if (!auth()->attempt($credentials)) {
-            return back()->withErrors(["error" => "Email ou Senha de acesso inválidos"]);
+        if (! auth()->attempt($credentials)) {
+            return back()->withErrors(['error' => 'Email ou Senha de acesso inválidos']);
         }
 
-        return redirect()->route("dashboard")->with("success", "Login efetuado com sucesso!");
+        return redirect()->route('dashboard')->with('success', 'Login efetuado com sucesso!');
     }
 }

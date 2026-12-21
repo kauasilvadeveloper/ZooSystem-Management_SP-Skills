@@ -7,7 +7,7 @@ test('ensures that environment variables and database connections are isolated',
 });
 
 test('renders the landing page with the fundamental navigation elements', function () {
-    $this->get(route("home"))
+    $this->get(route('home'))
         ->assertOk()
         ->assertSeeInOrder([
             'Bem vindo(a) ao ZooSystem Management',
@@ -15,5 +15,3 @@ test('renders the landing page with the fundamental navigation elements', functi
             'Cadastrar',
         ]);
 });
-
-

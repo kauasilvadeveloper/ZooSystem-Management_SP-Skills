@@ -13,12 +13,12 @@ test('renders the registration view for unauthenticated users', function () {
 // --- USER REGISTRATION PROCESS ---
 
 test('creates a new user and redirects to login with success message', function () {
-    $password = "testPassword";
+    $password = 'testPassword';
 
     $payload = [
-        'name'                  => fake()->name(),
-        'email'                 => fake()->unique()->safeEmail(),
-        'password'              => $password,
+        'name' => fake()->name(),
+        'email' => fake()->unique()->safeEmail(),
+        'password' => $password,
         'password_confirmation' => $password,
     ];
 
@@ -31,4 +31,3 @@ test('creates a new user and redirects to login with success message', function 
         'email' => $payload['email'],
     ]);
 });
-
