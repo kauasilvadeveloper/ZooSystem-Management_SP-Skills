@@ -1,0 +1,16 @@
+#!/bin/sh
+
+echo "🔎 Verificando formatação (Laravel Pint)..."
+docker compose exec -T app ./vendor/bin/pint --test || {
+    echo "❌ Código fora do padrão. Rode: docker compose exec app ./vendor/bin/pint"
+    exit 1
+}
+
+echo "🧪 Executando testes de Feature (PestPHP)..."
+docker compose exec -T app php artisan test --testsuite=Feature || {
+    echo "❌ Os testes de Feature falharam. Push abortado."
+    exit 1
+}
+
+echo "✅ Tudo certo! Prosseguindo com o push."
+exit 0

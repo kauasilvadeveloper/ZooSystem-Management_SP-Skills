@@ -1,0 +1,27 @@
+#!/bin/sh
+# Formata arquivos PHP em stage usando Laravel Pint dentro do contêiner Docker
+
+echo "🎨 Executando Laravel Pint (pre-commit)..."
+
+# Pega apenas os arquivos PHP modificados e adicionados ao stage
+STAGED_FILES=$(git diff --cached --name-only --diff-filter=ACM | grep '\.php$')
+
+if [ -z "$STAGED_FILES" ]; then
+    echo "✅ Nenhum arquivo PHP em stage para formatar."
+    exit 0
+fi
+
+# Executa o Pint dentro do contêiner app apenas nos arquivos em stage
+docker compose exec -T app ./vendor/bin/pint $STAGED_FILES
+
+STATUS=$?
+if [ $STATUS -ne 0 ]; then
+    echo "❌ Falha ao executar o Laravel Pint. Verifique se o Docker está rodando."
+    exit 1
+fi
+
+# Readiciona os arquivos formatados ao stage antes de confirmar o commit
+echo "$STAGED_FILES" | xargs git add
+
+echo "✅ Código formatado e pronto para commit!"
+exit 0
